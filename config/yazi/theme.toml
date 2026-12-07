@@ -2,8 +2,6 @@
 
 [mgr]
 cwd = { fg = "#a9b1d6", italic = true }
-hovered = { bg = "#292e42" }
-preview_hovered = { bg = "#292e42" }
 find_keyword = { fg = "#1f2335", bg = "#ff9e64", bold = true }
 find_position = { fg = "#7dcfff", bg = "#1f2335", bold = true }
 marker_copied = { fg = "#9ece6a", bg = "#9ece6a" }
@@ -15,6 +13,10 @@ count_cut = { fg = "#1f2335", bg = "#f7768e" }
 count_selected = { fg = "#1f2335", bg = "#7aa2f7" }
 border_symbol = "│"
 border_style = { fg = "#7dcfff" }
+
+[indicator]
+current = { bg = "#292e42" }
+preview = { bg = "#292e42" }
 
 [tabs]
 active = { fg = "#1f2335", bg = "#7aa2f7" }
@@ -83,11 +85,9 @@ title_warn = { fg = "#e0af68" }
 title_error = { fg = "#f7768e" }
 
 [help]
-on = { fg = "#9ece6a" }
-run = { fg = "#bb9af7" }
-desc = { fg = "#7dcfff" }
+chord = { fg = "#9ece6a" }
+action = { fg = "#bb9af7" }
 hovered = { bg = "#292e42" }
-footer = { fg = "#c0caf5", bg = "#24283b" }
 
 [filetype]
 rules = [

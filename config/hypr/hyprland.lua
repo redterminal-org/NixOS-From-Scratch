@@ -229,7 +229,7 @@ hl.config({
 hl.config({
   cursor = {
     inactive_timeout = 20,
-    no_hardware_cursors = true,
+    no_hardware_cursors = 1,
   },
 })
 

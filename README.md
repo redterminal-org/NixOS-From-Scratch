@@ -1,12 +1,17 @@
-# NixOS-From-Scratch - NixOS 26.05
+# NixOS-From-Scratch - NixOS 26.11
 
 A modular NixOS configuration built from scratch with a focus on a clean
 separation between system and user configuration, and a Wayland desktop
 environment based on Hyprland.
 
-The configuration includes NixOS 26.05, Home Manager, Hyprland, Waybar, Wofi,
+The configuration includes NixOS 26.11, Home Manager, Hyprland, Waybar, Wofi,
 SwayNC, LazyVim, PipeWire, NetworkManager, GPG and SSH integration, as well as
 separate configurations for real systems and regression VMs.
+
+The flake uses the NixOS 26.11 branch together with the matching Home Manager
+and Stylix release branches. The `system.stateVersion` and Home Manager
+`home.stateVersion` intentionally remain at `26.05` to preserve the existing
+installation's compatibility defaults.
 
 **Mirrors:** \
 [https://github.com/redterminal-org/NixOS-From-Scratch](https://github.com/redterminal-org/NixOS-From-Scratch) \
@@ -46,14 +51,14 @@ original repository and makes it easier to merge future upstream changes.
 The following settings should be reviewed and adjusted:
 
 - **Locale and keyboard layout (currently German)**
-  - Edit `modules/all-localization.nix`.
+  - Edit `modules/system/localization.nix`.
   - Adjust `time.timeZone` to your time zone.
   - Adjust `i18n.defaultLocale` to your preferred locale.
   - Adjust `console.keyMap` to your keyboard layout.
   - The Hyprland keyboard layout can be adjusted in `config/hypr/hyprland.lua`.
 
 - **User configuration**
-  - Edit `modules/all-user.nix` to change the default user.
+  - Edit `modules/system/user.nix` to change the default user.
   - Update `home.nix` with the corresponding `home.username` and `home.homeDirectory`.
 
 - **Hardware configuration**
@@ -65,9 +70,9 @@ The following settings should be reviewed and adjusted:
   - Set `networking.hostName` in the matching `hosts/<machine>.nix` module.
 
 - **Packages and applications**
-  - Adjust `modules/all-packages.nix` for system-wide packages.
+  - Adjust `modules/packages/system.nix` for system-wide packages.
   - Adjust `modules/home-packages.nix` for user packages.
-  - Adjust `modules/home-lazyvim-packages.nix` for LazyVim development tools and
+  - Adjust `modules/lazyvim/packages.nix` for LazyVim development tools and
     language servers.
 
 - **Ollama and LLMs**
@@ -127,9 +132,6 @@ before starting Ollama.
 ```bash
 sudo nixos-rebuild switch --flake .#fatty
 ```
-
-The `fatty` host also configures the Ollama specialisation as the systemd-boot
-default for newly installed generations.
 
 ### Specialisations
 
@@ -292,6 +294,11 @@ The complete key binding configuration can be found in `config/hypr/hyprland.lua
 - `gnupg`: GnuPG encryption and signing tools
 - `starship`: Cross-shell prompt
 - `zfs`: ZFS filesystem tools
+- `sane-backends`: Scanner backend tools
+- `gocryptfs`: Encrypted filesystem
+- `openssl`: TLS and cryptography toolkit
+- `xauth`: X11 authorization utility
+- `at`: Job scheduler
 - `wofi`: Wayland application launcher
 - `waybar`: Wayland status bar
 - `hyprpaper`: Hyprland wallpaper utility
@@ -322,6 +329,10 @@ The complete key binding configuration can be found in `config/hypr/hyprland.lua
 - `python3`: Python interpreter
 - `gemget`: Command-line Gemini client
 - `abook`: Text-based address book
+- `borgbackup`: Deduplicating backup program
+- `gtts`: Google Text-to-Speech Python library
+- `yt-dlp`: Video and audio downloader
+- `go`: Go programming language
 - `zbar`: Barcode and QR code scanner
 - `tmux`: Terminal multiplexer
 - `rogallo`: TUI Gemini client
@@ -340,6 +351,14 @@ The complete key binding configuration can be found in `config/hypr/hyprland.lua
 - `gcc`: GNU Compiler Collection
 - `lua-language-server`: Lua language server
 - `pyright`: Python language server and type checker
+- `rustfmt`: Rust code formatter
+- `gopls`: Go language server
+- `rust-analyzer`: Rust language server
+- `ruff`: Python linter and formatter
+- `golangci-lint`: Go linter aggregator
+- `clippy`: Rust linter
+- `markdownlint-cli2`: Markdown linter
+- `statix`: Nix linter
 - `shfmt`: Shell script formatter
 - `nil`: Nix language server
 - `shellcheck`: Shell script static analyzer

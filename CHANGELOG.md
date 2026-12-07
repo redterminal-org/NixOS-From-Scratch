@@ -1,6 +1,11 @@
 # CHANGELOG
 
 ## 3.2.0
+### SYSTEM UPGRADE: NixOS 26.11 stable release
+* Switch Nixpkgs to the stable `nixos-26.11` branch and Home Manager and Stylix to `release-26.11`.
+* Enable FUSE for SSHFS and BorgBackup mounts.
+* Update Hyprland and Yazi configuration for upstream changes.
+* Update README for NixOS 26.11 and the current module layout.
 ### FIX: Limited the "memory" display in waybar to two decimal places.
 ### Radio: added "Real Roots Radio" stream to script
 ### Added: yt-dlp; Removed: ausweisapp
