@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 3.3.0
+### Added: MPV config in home-shell.nix
+
 ## 3.2.0
 ### SYSTEM UPGRADE: NixOS 26.11 stable release
 * Switch Nixpkgs to the stable `nixos-26.11` branch and Home Manager and Stylix to `release-26.11`.

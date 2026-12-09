@@ -7,7 +7,8 @@
     historySize = 5000;
     initExtra = ''
       export GPG_TTY="$(tty)"
-    '' + builtins.readFile ../config/bashrc;
+    ''
+    + builtins.readFile ../config/bashrc;
   };
 
   programs.mcfly = {
@@ -15,5 +16,13 @@
     enableBashIntegration = true;
     keyScheme = "vim";
     interfaceView = "TOP";
+  };
+
+  programs.mpv = {
+    enable = true;
+
+    config = {
+      save-position-on-quit = true;
+    };
   };
 }
