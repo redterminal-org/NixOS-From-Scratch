@@ -1,6 +1,10 @@
 # CHANGELOG
 
 ## 3.3.0
+### LazyVim: add on-demand spell checking for English and German
+* Keep spell checking disabled by default.
+* Add `<Leader>ke`, `<Leader>kd`, and `<Leader>kk` to enable English, enable German, and disable spell checking.
+* Use Neovim's built-in spellfile plugin to download missing dictionaries on demand.
 ### Added: MPV config in home-shell.nix
 
 ## 3.2.0

@@ -11,6 +11,9 @@
   programs.lazyvim.enable = true;
 
   programs.lazyvim.config.options = ''
+    -- Spell checking is disabled by default
+    vim.opt.spell = false
+
     vim.g.trouble_lualine = false
 
     -- Add command ":BufferBytes" to see how many bytes a buffer consumes
