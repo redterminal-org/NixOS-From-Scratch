@@ -1,6 +1,8 @@
 # CHANGELOG
 
 ## 3.3.0
+### Kernel: select newest stable kernel compatible with ZFS
+* Select the newest stable kernel package whose ZFS kernel module is not marked as broken.
 ### LazyVim: add on-demand spell checking for English and German
 * Keep spell checking disabled by default.
 * Add `<Leader>ke`, `<Leader>kd`, and `<Leader>kk` to enable English, enable German, and disable spell checking.
