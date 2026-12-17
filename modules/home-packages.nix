@@ -12,6 +12,8 @@
     yazi
     qutebrowser
     librewolf
+    chromium
+    pandoc
     freetube
     neomutt
     urlscan
@@ -27,6 +29,7 @@
     borgbackup
     python313Packages.gtts
     yt-dlp
+    gh
 
     # Programming Languages
     python3

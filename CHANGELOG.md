@@ -1,6 +1,10 @@
 # CHANGELOG
 
 ## 3.3.0
+### Installed: gptme - Local AI-Client
+* Installed (pipx): 'gptme' Local Ollama Terminal Client
+* Installed dependecies for browser Plugin (Chromium, pandoc)
+* Installed 'gh' GitHub-CLI client and made it available in 'gptm'
 ### Kernel: select newest stable kernel compatible with ZFS
 * Select the newest stable kernel package whose ZFS kernel module is not marked as broken.
 ### LazyVim: add on-demand spell checking for English and German
@@ -15,7 +19,7 @@
 * Enable FUSE for SSHFS and BorgBackup mounts.
 * Update Hyprland and Yazi configuration for upstream changes.
 * Update README for NixOS 26.11 and the current module layout.
-### FIX: Limited the "memory" display in waybar to two decimal places.
+### FIX: Limited the "memory" display in waybar to two decimal places
 ### Radio: added "Real Roots Radio" stream to script
 ### Added: yt-dlp; Removed: ausweisapp
 ### Changed: Qutebrowser

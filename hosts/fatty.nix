@@ -24,6 +24,12 @@
     };
   };
 
+  services.ollama = {
+    environmentVariables = {
+      OLLAMA_KEEP_ALIVE = "-1";
+    };
+  };
+
   security.sudo.extraRules = [
     {
       groups = [ "wheel" ];
