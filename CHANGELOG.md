@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 3.3.0
+### Hosts: fatty opened Ollama-API for whole LAN
 ### Installed: gptme - Local AI-Client
 * Installed (pipx): 'gptme' Local Ollama Terminal Client
 * Installed dependecies for browser Plugin (Chromium, pandoc)

@@ -11,6 +11,8 @@
   specialisation.ollama.configuration = {
     services.ollama.package = pkgs.ollama-rocm;
 
+    services.ollama.host = "0.0.0.0";
+    networking.firewall.interfaces."enp14s0".allowedTCPPorts = [ 11434 ];
     systemd.services.ollama = {
       after = [
         "dev-kfd.device"
