@@ -1,0 +1,233 @@
+# If you come from bash you might have to change your $PATH.
+[ -d "$HOME/bin" ] && export PATH=$PATH:$HOME/bin
+[ -d "$HOME/.local/bin" ] && export PATH=$HOME/.local/bin:$PATH
+[ -d "$HOME/.cargo/bin" ] && export PATH=$HOME/.cargo/bin:$PATH
+
+# XDG
+export XDG_DATA_HOME=$HOME/.local/share
+export XDG_CONFIG_HOME=$HOME/.config
+export XDG_STATE_HOME=$HOME/.local/state
+export XDG_CACHE_HOME=$HOME/.cache
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.config/zsh"
+
+# Starship provides the prompt instead of an Oh My Zsh theme.
+ZSH_THEME=""
+
+# Set list of themes to pick from when loading at random
+# Setting this variable when ZSH_THEME=random will cause zsh to load
+# a theme from this variable instead of looking in ~/.oh-my-zsh/themes/
+# If set to an empty array, this variable will have no effect.
+# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+
+# Uncomment the following line to use case-sensitive completion.
+# CASE_SENSITIVE="true"
+
+# Uncomment the following line to use hyphen-insensitive completion.
+# Case-sensitive completion must be off. _ and - will be interchangeable.
+# HYPHEN_INSENSITIVE="true"
+
+# Oh My Zsh is updated during Home Manager activation.
+zstyle ':omz:update' mode disabled
+
+# Uncomment the following line if pasting URLs and other text is messed up.
+# DISABLE_MAGIC_FUNCTIONS=true
+
+# Uncomment the following line to disable colors in ls.
+# DISABLE_LS_COLORS="true"
+
+# Uncomment the following line to disable auto-setting terminal title.
+# DISABLE_AUTO_TITLE="true"
+
+# Uncomment the following line to enable command auto-correction.
+# ENABLE_CORRECTION="true"
+
+# Uncomment the following line to display red dots whilst waiting for completion.
+# COMPLETION_WAITING_DOTS="true"
+
+# Uncomment the following line to disable marking untracked files
+# under VCS as dirty. This makes repository status check for large repositories
+# much, much faster.
+# DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+# Uncomment the following line if you want to change the command execution time
+# stamp shown in the history command output.
+# You can set one of the optional three formats:
+# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
+# or set a custom format using the strftime function format specifications,
+# see 'man strftime' for details.
+# HIST_STAMPS="mm/dd/yyyy"
+
+# Would you like to use another custom folder than $ZSH/custom?
+# ZSH_CUSTOM=/path/to/new-custom-folder
+
+# set completion cache to different dir
+mkdir -p "$XDG_CACHE_HOME"
+export ZSH_COMPDUMP="$XDG_CACHE_HOME/.zcompdump-$HOST"
+# Which plugins would you like to load?
+# Standard plugins can be found in $ZSH/plugins/*
+# Custom plugins may be added to $ZSH/custom/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+# Add wisely, as too many plugins slow down shell startup.
+#plugins=(colored-man-pages vi-mode)
+plugins=(colored-man-pages git zsh-syntax-highlighting)
+
+if [ -r "$ZSH/oh-my-zsh.sh" ]; then
+    source "$ZSH/oh-my-zsh.sh"
+else
+    autoload -Uz compinit
+    compinit -d "$ZSH_COMPDUMP"
+fi
+
+# User configuration
+
+# history settings
+# commands with leading spaces will not show up in history
+#setopt HIST_IGNORE_SPACE
+# disable storage of history file
+#unset SAVEHIST
+#unset HISTSIZE
+#unset HISTFILE
+
+################################################
+# Enable vi mode but don't switch cursor style #
+################################################
+bindkey -v
+# Remove mode switching delay
+KEYTIMEOUT=5
+# Always use block cursor
+function zle-keymap-select {
+    if [[ ${KEYMAP} == vicmd ]] || [[ $1 = 'block' ]]; then
+        echo -ne '\e[1 q'
+
+    elif [[ ${KEYMAP} == main ]] ||
+        [[ ${KEYMAP} == viins ]] ||
+        [[ ${KEYMAP} = '' ]] ||
+        [[ $1 = 'beam' ]]; then
+        echo -ne '\e[1 q'
+    fi
+}
+zle -N zle-keymap-select
+# Use Block cursor on startup
+echo -ne '\e[1 q'
+# Keep the block cursor for each new prompt.
+preexec() {
+    echo -ne '\e[1 q'
+}
+
+# Set personal aliases, overriding those provided by oh-my-zsh libs,
+# plugins, and themes. Aliases can be placed here, though oh-my-zsh
+# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# For a full list of active aliases, run `alias`.
+
+# Export some environment variables
+export TZ=/usr/share/zoneinfo/Europe/Berlin
+export EDITOR='nvim'
+export ELINKS_CONFDIR="$XDG_CONFIG_HOME/elinks"
+export BROWSER='qutebrowser'
+export GPG_TTY="$(tty)"
+# GPTme env Variables
+export GPTME_CONTEXT_LENGTH=65536
+
+# Syntax highlighting
+if (( $+parameters[ZSH_HIGHLIGHT_STYLES] )); then
+    ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern regexp)
+    ZSH_HIGHLIGHT_STYLES[path]='fg=magenta,bold'
+    ZSH_HIGHLIGHT_STYLES[globbing]='fg=blue,bold'
+    ZSH_HIGHLIGHT_STYLES[comment]='fg=grey'
+fi
+
+# autoload the zmv command
+autoload zmv
+autoload timer
+
+# Fix SSH auth socket location so agent forwarding works with tmux
+if [ -n "$SSH_AUTH_SOCK" ] && [ -d "$HOME/.ssh" ]; then
+    ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/ssh_auth_sock"
+fi
+
+### ALIASES ###
+# neovim aliases
+alias vim='nvim'
+alias vi='nvim'
+alias v='nvim'
+
+# eza color ls
+# import colors
+[ -r "$HOME/.LS_COLORS" ] && source "$HOME/.LS_COLORS"
+# set aliases for ls
+alias ls="eza --git"
+alias l="eza -l --git"
+alias a="eza -a --git"
+alias la="eza -la --git"
+
+# For abook with neomutt
+alias mutt="neomutt"
+# mcfly history search
+alias mcs='mcfly search'
+# ShellCheck alias
+alias sc="shellcheck -s sh -o all"
+# zathura alias
+alias za="zathura"
+# set keyboard map
+#alias skbm="setxkbmap -model pc104 -layout de -option caps:super"
+
+# get IPv4 and IPv6
+alias ipaddr='echo -n "IPv4: "; curl -s -4 https://my.ip.fi; echo -n "IPv6: "; curl -s -6 https://my.ip.fi'
+
+# other aliases
+alias todo="todo.sh" # Todo list
+
+# Random MAC address
+alias randmac="echo $RANDOM|md5sum|sed 's/^\(..\)\(..\)\(..\)\(..\)\(..\).*$/02:\1:\2:\3:\4:\5/'"
+
+# Open VimWiki Notes
+alias notes="pushd ~/Work/VimWiki >/dev/null ; nvim ~/Work/VimWiki/index.wiki ; popd >/dev/null"
+
+# scan on Brother MFC-1910W
+alias scan="LD_LIBRARY_PATH='/etc/sane-libs' scanimage --format=jpeg"
+
+# mount sshfs filesystems
+alias sfs='mkdir -p "${HOME}/Sync" && sshfs -o idmap=user'
+# mount/umount encrypted files
+alias mgfs='mkdir -p "${HOME}/Encrypted" && chmod 700 "${HOME}/Encrypted" && gocryptfs "${HOME}/Sync/gocryptfs" "${HOME}/Encrypted"'
+alias ugfs='umount "${HOME}/Encrypted"'
+
+# GPTme (Terminal KI-Client)
+alias gpt="cd ~/Dokumente/GPTme-Bibliothek; gptme --tool-format markdown --no-confirm"
+
+####################
+# Local ZSH config #
+####################
+[ -f ~/.zshrc_local ] && source ~/.zshrc_local
+
+########################################
+#
+# run fortune if available
+#command -v fortune >/dev/null 2>&1 && fortune
+# run pfetch if available
+command -v pfetch >/dev/null 2>&1 && pfetch
+
+##########################
+# starship prompt (rust) #
+##########################
+if [ "$TERM" != "dumb" ] && command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
+
+#######################
+# Start TMUX as shell #
+#######################
+#if command -v tmux &> /dev/null && [ -n "$PS1" ] \
+#  && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] \
+#  && [ -z "$TMUX" ]; then
+#  exec tmux
+#fi
+
+####################################
+# Show Todo List on start of shell #
+####################################
+command -v todo.sh >/dev/null 2>&1 && todo ls
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

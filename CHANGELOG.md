@@ -1,6 +1,16 @@
 # CHANGELOG
 
 ## 3.3.0
+### Shell: switch default shell from Bash to ZSH
+* Enable ZSH as the default shell for users and root.
+* Add separate ZSH configurations for regular users and root.
+* Install and update Oh My Zsh during Home Manager activation.
+* Enable bundled ZSH syntax highlighting.
+* Add shared LS_COLORS configuration for eza.
+* Enable McFly integration for ZSH.
+* Bind Ctrl+R to McFly in ZSH Vi command mode.
+* Preserve the existing Bash configuration.
+* Keep personal aliases and server details in an unmanaged local ZSH configuration.
 ### Hosts: fatty opened Ollama-API for whole LAN
 ### Installed: gptme - Local AI-Client
 * Installed (pipx): 'gptme' Local Ollama Terminal Client

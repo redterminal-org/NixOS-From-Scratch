@@ -24,6 +24,11 @@ in
     ./modules/packages
   ];
 
+  programs.zsh.enable = true;
+  programs.zsh.enableCompletion = false;
+  users.defaultUserShell = pkgs.zsh;
+  users.users.root.shell = pkgs.zsh;
+
   boot.kernelPackages = latestKernelPackage;
 
   system.stateVersion = "26.05";
