@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 3.4.0
+### Updated README.md
+
 ## 3.3.0
 ### Shell: switch default shell from Bash to ZSH
 * Enable ZSH as the default shell for users and root.
