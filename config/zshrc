@@ -196,6 +196,13 @@ alias ugfs='umount "${HOME}/Encrypted"'
 # GPTme (Terminal KI-Client)
 alias gpt="cd ~/Dokumente/GPTme-Bibliothek; gptme --tool-format markdown --no-confirm"
 
+# Use 'gh' (GitHub helper) token from password-store
+gh() {
+    local token
+    token=$(pass show Git/github.com/redterminal-org-gh) || return 1
+    GH_TOKEN="$token" command gh "$@"
+}
+
 ####################
 # Local ZSH config #
 ####################

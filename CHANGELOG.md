@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 3.4.0
+### Added gh() to 'config/zshrc', so GitHub helper uses token from password store
 ### Removed `export TZ=...` from 'config/zshrc'
 ### Updated README.md
 
