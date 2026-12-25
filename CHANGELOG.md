@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## 3.4.0
+### Removed `export TZ=...` from 'config/zshrc'
 ### Updated README.md
 
 ## 3.3.0

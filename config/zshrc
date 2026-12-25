@@ -122,7 +122,6 @@ preexec() {
 # For a full list of active aliases, run `alias`.
 
 # Export some environment variables
-export TZ=/usr/share/zoneinfo/Europe/Berlin
 export EDITOR='nvim'
 export ELINKS_CONFDIR="$XDG_CONFIG_HOME/elinks"
 export BROWSER='qutebrowser'
